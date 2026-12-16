@@ -18,19 +18,19 @@ A failed invocation is unavailable, not passed or skipped. Continue useful work 
 
 | Stage | Model | Work |
 | --- | --- | --- |
-| Build | Astra, `gpt-6-astra` | Read project guidance, implement the approved scope on a descriptive topic branch based on `main` (or the authorized existing PR branch), validate and commit a reviewable candidate. |
+| Build | Astra 6.3, `gpt-6.3-astra` | Read project guidance, implement the approved scope on a descriptive topic branch based on `main` (or the authorized existing PR branch), validate and commit a reviewable candidate. |
 | Second build | Opus 5.5, `claude-opus-5-5` | Inspect the actual candidate and sources, correct scope/correctness problems and remove unnecessary prose. Its edits are committed before review; an evidenced no-change result is valid. |
 | Independent correctness review | Sol 6.1, `gpt-6.1-sol` | Check prompt behavior, evidence rules, artifacts, lineage, routing and regressions. |
 | Independent adversarial review | Sol 6 with Daybreak Blue, `gpt-6-sol` | Check trust boundaries, injection paths, authority expansion, false evidence and control bypasses using explicit `daybreak_blue` access. |
 | Independent editorial review | Opus 5.5, `claude-opus-5-5` | Check clarity, duplication, placement and plain US English while preserving protections. |
 | Additional review when requested | Mythos 5.1, `claude-mythos-5-1` | Perform the caller-requested independent review; record unavailable access without substitution. This supplements the required reviews. |
-| Final decision | Astra, `gpt-6-astra` | Read all results, resolve findings against evidence, obtain review of fixes and check the final commit. Recommend disposition; merge only with user authorization and passing required checks. |
+| Final decision | Astra 6.3, `gpt-6.3-astra` | Read all results, resolve findings against evidence, obtain review of fixes and check the final commit. Recommend disposition; merge only with user authorization and passing required checks. |
 
 Use fresh review sessions with no build-session context or peer findings, including when the editorial reviewer uses the same model as the second builder. Independence here means separate execution and context, not a claim that every stage uses a different model. Give independent reviewers the same frozen SHA, intent, complete diff, full changed files and repository guidance. Do not share another reviewer's findings before their initial result. Reviewers propose fixes without editing the shared branch. Require a recommendation with exact locations, evidence and concrete corrections, separating new regressions from inherited limitations.
 
 ## Invocation and evidence
 
-Inspect installed CLI help and model availability before invoking. Select models explicitly. For Codex CLI use `--model gpt-6-astra --cyber-access-program standard` or `--model gpt-6.1-sol --cyber-access-program standard`. For Daybreak Blue, use `--model gpt-6-sol -c daybreak=true --cyber-access-program daybreak_blue`. Do not infer the access program from the model name or inherited defaults. For Claude Code select `--model claude-opus-5-5` or, when requested and available, `--model claude-mythos-5-1`. Confirm these identifiers against the installed interface; an unavailable identifier is an unavailable stage, not permission to guess a replacement.
+Inspect installed CLI help and model availability before invoking. Select models explicitly. For Codex CLI use `--model gpt-6.3-astra --cyber-access-program standard` or `--model gpt-6.1-sol --cyber-access-program standard`. For Daybreak Blue, use `--model gpt-6-sol -c daybreak=true --cyber-access-program daybreak_blue`. Do not infer the access program from the model name or inherited defaults. For Claude Code select `--model claude-opus-5-5` or, when requested and available, `--model claude-mythos-5-1`. Confirm these identifiers against the installed interface; an unavailable identifier is an unavailable stage, not permission to guess a replacement.
 
 Use read-only review sessions with a narrow tool allowlist. Builder permissions cover only the approved repository work. Every stage prompt must state permitted actions, prohibit unrequested delegation and prohibit posting, pushing or merging beyond current authorization. Native Codex delegation may serve Astra/Sol stages only when it exposes the actual requested model and equivalent execution evidence; Daybreak uses an explicit CLI program selection.
 
