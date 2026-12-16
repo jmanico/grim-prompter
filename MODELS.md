@@ -30,10 +30,10 @@ Use fresh review sessions with no build-session context or peer findings, includ
 
 ## Invocation and evidence
 
-Inspect installed CLI help and model availability before invoking. Select models and access programs explicitly.
+Inspect installed CLI help and model availability before invoking. Select models and access programs explicitly. If the pinned model or required access program is unavailable, record the stage as unavailable without substituting either.
 
 - For standard Codex work, use `--model gpt-6.3-astra --cyber-access-program standard` or `--model gpt-6.2-sol --cyber-access-program standard`.
-- For Daybreak, Sol 6.2 requires [Daybreak Red approval](https://developers.openai.com/api/docs/guides/daybreak). Confirm that `codex debug models` lists `daybreak_blue` for `gpt-6.2-sol` before using `--model gpt-6.2-sol -c daybreak=true --cyber-access-program daybreak_blue`. If the program is unavailable, record the stage as unavailable without changing the model or access program.
+- For Daybreak, Sol 6.2 requires [Daybreak Red approval](https://developers.openai.com/api/docs/guides/daybreak). Confirm that `codex debug models` lists `daybreak_blue` for `gpt-6.2-sol` before using `--model gpt-6.2-sol -c daybreak=true --cyber-access-program daybreak_blue`. If the catalog omits that pairing, end the Daybreak attempt at this check and record it as unavailable.
 - For Claude Code, use `--model claude-opus-5-5` or, when requested and available, `--model claude-mythos-5-2`.
 
 Use read-only review sessions with a narrow tool allowlist. Builder permissions cover only the approved repository work. Every stage prompt must state permitted actions, prohibit unrequested delegation and prohibit posting, pushing or merging beyond current authorization. Native Codex delegation may serve Astra/Sol stages only when it exposes the actual requested model and equivalent execution evidence; Daybreak uses an explicit CLI program selection.
